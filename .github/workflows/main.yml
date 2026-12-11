@@ -24,3 +24,9 @@ jobs:
       - name: Build Windows release
         working-directory: mobile_app
         run: flutter build windows --release
+
+      - name: Upload Windows Release Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bio-twin-ai-windows-release
+          path: mobile_app/build/windows/x64/runner/Release/
