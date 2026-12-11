@@ -26,13 +26,13 @@ class AppMediaService implements MediaService {
       final file = await _picker.pickImage(source: ImageSource.gallery, imageQuality: 85);
       return file?.path;
     }
-    final res = await FilePicker.default.pickFiles(type: FileType.image);
+    final res = await FilePicker.platform.pickFiles(type: FileType.image);
     return res?.files.single.path;
   }
 
   @override
   Future<List<String>> pickMediaFiles() async {
-    final res = await FilePicker.default.pickFiles(
+    final res = await FilePicker.platform.pickFiles(
       type: FileType.media,
       allowMultiple: true,
     );
